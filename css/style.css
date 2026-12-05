@@ -4,8 +4,8 @@
    Type: Rozha One (display) + Hind (text) — Indian Type Foundry
    ========================================================= */
 :root {
-  --ink: #0a090b;
-  --ink-2: #141116;
+  --ink: #0c080b;
+  --ink-2: #161015;
   --pink: #e91e63;
   --hot: #ff2d7a;
   --gold: #f6c24d;
@@ -699,4 +699,480 @@ p { margin: 0; }
   .made__final { opacity: 1; }
   .msteps { height: auto; }
   .mstep { position: relative; margin-top: 28px; }
+}
+
+
+/* =========================================================
+   THE LETTER HOME
+   The site is airmail sent home from Canada to India: a striped envelope border holds the
+   page, the crest is the stamp, "Crafted in Canada · Inspired by India" the postmark.
+   ========================================================= */
+:root { --paper: #130b11; --cream-ink: #2b0a33; --edge: 9px; }
+
+/* the envelope: pink and mint airmail chevrons round the whole window, always there */
+.airmail { position: fixed; inset: 0; z-index: 75; pointer-events: none; padding: var(--edge);
+  background: repeating-linear-gradient(-45deg, var(--pink) 0 15px, var(--paper) 15px 22px, var(--mint) 22px 37px, var(--paper) 37px 44px);
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0); -webkit-mask-composite: xor;
+  mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); }
+::-webkit-scrollbar { width: 10px; }
+::-webkit-scrollbar-track { background: var(--paper); }
+::-webkit-scrollbar-thumb { background: var(--pink); border-radius: 0; }
+:focus-visible { outline: 2px dashed var(--gold); outline-offset: 4px; }
+
+/* the return address */
+.nav { padding-left: calc(var(--pad) + var(--edge)); padding-right: calc(var(--pad) + var(--edge)); top: var(--edge); }
+.nav.is-scrolled { background: rgba(19, 11, 17, .86); }
+.nav__logo span { display: flex; flex-direction: column; gap: 2px; }
+.nav__logo small { font: 600 10px/1 var(--sans); letter-spacing: .26em; text-transform: uppercase; color: var(--muted); }
+
+/* the postmark, wherever it falls: gold ink with a little bleed */
+.pmark { display: block; color: var(--gold); filter: url(#ink); overflow: visible; }
+
+/* a stamp: paper with perforated edges */
+.stamp { --perf: 7px; position: relative; display: block; background: #f4eee8; padding: 9px;
+  -webkit-mask: radial-gradient(circle calc(var(--perf) / 2) at center, transparent 96%, #000) calc(var(--perf) / -2) calc(var(--perf) / -2) / var(--perf) var(--perf) round,
+               linear-gradient(#000 0 0) var(--perf) var(--perf) / calc(100% - 2 * var(--perf)) calc(100% - 2 * var(--perf)) no-repeat;
+  mask: radial-gradient(circle calc(var(--perf) / 2) at center, transparent 96%, #000) calc(var(--perf) / -2) calc(var(--perf) / -2) / var(--perf) var(--perf) round,
+        linear-gradient(#000 0 0) var(--perf) var(--perf) / calc(100% - 2 * var(--perf)) calc(100% - 2 * var(--perf)) no-repeat;
+  filter: drop-shadow(0 10px 18px rgba(0, 0, 0, .45)); }
+.stamp img { width: 100%; height: auto; }
+
+/* ---------- HERO: the envelope front ---------- */
+.hero { background: radial-gradient(70% 60% at 62% 70%, #2a1020 0%, var(--paper) 70%); }
+.hero__particles, .hero__spot, .hero__glow, .hero__word, .hero__list { display: none !important; }
+/* the fold of the envelope, faint across the paper */
+.hero__fold { position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background: linear-gradient(152deg, transparent 49.85%, rgba(244, 238, 232, .05) 50%, transparent 50.3%),
+              linear-gradient(28deg, transparent 49.85%, rgba(244, 238, 232, .035) 50%, transparent 50.3%); }
+.hero__bottle { left: 60%; }
+.hero__bottle img { filter: drop-shadow(0 34px 40px rgba(0, 0, 0, .55)); }
+
+.hero__post { position: absolute; right: calc(var(--pad) + var(--edge) + 1vw); top: max(108px, 15vh); z-index: 5; width: clamp(130px, 11vw, 196px); }
+.stamp--crest { padding: 12px 12px 16px; transform: rotate(4deg); }
+.hero__pmark { position: absolute; left: -58%; top: 58%; width: 118%; height: auto; transform: rotate(-14deg); opacity: .92; }
+.cancel { position: absolute; right: 70%; top: 74%; width: 150%; height: 52px; fill: none; stroke: var(--gold); stroke-width: 2.2; opacity: .75; filter: url(#ink); overflow: visible; }
+.cancel path { stroke-dasharray: 1; stroke-dashoffset: 0; }
+
+/* centred by flex, not translate: GSAP owns this element's transform on scroll */
+.hero__copy { left: calc(var(--pad) + var(--edge)); top: 0; bottom: 0; width: min(46vw, 760px); display: flex; flex-direction: column; justify-content: center; pointer-events: none; }
+.hero__copy > * { pointer-events: auto; }
+.hero__title { font-size: clamp(44px, min(5.4vw, 9.6vh), 96px); line-height: 1; letter-spacing: -.01em; }
+.hero__sub { margin-top: clamp(18px, 3vh, 30px); max-width: 30ch; font-size: clamp(17px, 1.3vw, 21px); line-height: 1.55; color: #d9ced5; }
+
+.hero__cta { left: calc(var(--pad) + var(--edge)); right: auto; bottom: clamp(36px, 7vh, 72px); width: auto; flex-direction: row; align-items: center; gap: 16px; }
+.stamp--jamun, .stamp--mango { --perf: 6px; width: 64px; padding: 6px 6px 4px; display: flex; flex-direction: column; align-items: center; gap: 2px; transition: transform .45s var(--ease); }
+.stamp--jamun { background: #3a1046; }
+.stamp--mango { background: #f2a93b; }
+.stamp--jamun img, .stamp--mango img { width: auto; height: 58px; }
+.stamp--jamun span, .stamp--mango span { font: 400 13px/1.2 var(--display); }
+.stamp--jamun span { color: var(--mint); }
+.stamp--mango span { color: #3a1500; }
+.stamp--jamun img, .stamp--mango img { transition: transform .45s var(--ease); }
+.stamp--jamun:hover img, .stamp--mango:hover img { transform: translateY(-5px) rotate(-6deg); }
+.hero__cta .btn { margin-right: 10px; }
+
+/* ---------- every other heading: no labels above, a postmark beside ---------- */
+.pmark--intro { width: clamp(110px, 10vw, 170px); height: auto; transform: rotate(-10deg); margin-bottom: -6px; }
+.pmark--foot { width: 120px; height: auto; transform: rotate(-8deg); }
+
+/* story chapters: the chapter mark is a rubber stamp under the words, not a label over them */
+.scene__text { display: flex; flex-direction: column; align-items: flex-start; }
+.scene__kicker { order: 3; margin: 24px 0 0; padding: 7px 12px 5px; border: 2px solid currentColor; border-radius: 3px;
+  font-size: 13px; letter-spacing: .2em; color: var(--gold); transform: rotate(-3deg); filter: url(#ink); }
+
+/* recipes are postcards */
+.pcard { padding: 24px 24px 20px; background: #fbf4ea; border-radius: 3px; box-shadow: 0 22px 40px -22px rgba(43, 10, 51, .5); }
+.pcard::after { content: ""; position: absolute; top: 14px; right: 14px; width: 40px; height: 48px; border: 1.5px dashed rgba(176, 18, 74, .55); border-radius: 2px; }
+.pcard h3 { padding-right: 52px; }
+.pcard__n, .pcard li::before { color: #b0124a; }
+
+/* the partner ticket is a parcel label with an airmail strip */
+.ticket { position: relative; }
+.ticket::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 8px; z-index: 2;
+  background: repeating-linear-gradient(-45deg, var(--pink) 0 10px, #fbf4ea 10px 15px, var(--mint) 15px 25px, #fbf4ea 25px 30px); }
+
+/* colour without halos: rings are drawn, not glowing */
+.ring { box-shadow: none; border-width: 2.5px; }
+
+/* readable text on the flavour colours */
+.panel--jamun .panel__title em, .tcard--jamun .tcard__name em { color: var(--mint); }
+.panel--mango .panel__title em, .tcard--mango .tcard__name em { color: #4a1d00; }
+.panel--mango, .tcard--mango { color: #160900; }
+.panel--mango .panel__desc, .tcard--mango .tcard__desc { color: #1d0c00; }
+
+@media (max-width: 760px) {
+  :root { --edge: 6px; }
+  .hero__bottle { left: 50%; height: 46vh; top: 45%; }
+  .hero__post { top: 84px; right: calc(var(--pad) + 4px); width: 84px; }
+  .cancel { display: none; }
+  .hero__copy { top: auto; bottom: 112px; display: block; width: auto; right: calc(var(--pad) + var(--edge)); }
+  .hero__title { font-size: 36px; }
+  .hero__sub { display: none; }
+  .hero__cta { bottom: 34px; gap: 12px; }
+  .stamp--jamun, .stamp--mango { width: 50px; }
+  .stamp--jamun img, .stamp--mango img { height: 42px; }
+}
+
+/* ---------- Motion primitives (patterns after motion-primitives.com) ---------- */
+.te-w { display: inline-block; will-change: transform, filter; }
+
+/* BorderTrail: a spark of gold runs round the button's edge */
+@property --trail { syntax: "<angle>"; inherits: false; initial-value: 0deg; }
+.btn--trail { position: relative; isolation: isolate; }
+.btn--trail::before { content: ""; position: absolute; inset: -2px; border-radius: inherit; padding: 2px; pointer-events: none;
+  background: conic-gradient(from var(--trail), transparent 0 78%, rgba(246, 194, 77, .2) 84%, #fff3cf 92%, var(--gold) 96%, transparent);
+  -webkit-mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0); mask: linear-gradient(#000 0 0) content-box exclude, linear-gradient(#000 0 0);
+  animation: trail 3.2s linear infinite; }
+@keyframes trail { to { --trail: 360deg; } }
+
+/* Spotlight: a soft light follows the pointer across the postcards and the parcel label */
+.has-spot { transform-style: preserve-3d; }
+.has-spot > .spot { content: ""; position: absolute; inset: 0; z-index: 3; border-radius: inherit; pointer-events: none; opacity: 0; transition: opacity .35s;
+  background: radial-gradient(260px circle at var(--sx, 50%) var(--sy, 50%), rgba(255, 255, 255, .5), transparent 65%); mix-blend-mode: soft-light; }
+.has-spot:hover > .spot { opacity: 1; }
+
+/* ScrollProgress: gold ink along the top of the envelope */
+.airmail__progress { position: fixed; left: 0; right: 0; top: 0; height: var(--edge); z-index: 76; pointer-events: none;
+  background: var(--gold); transform-origin: left; transform: scaleX(0); }
+
+
+/* =========================================================
+   LUXURY, QUIETER
+   No airmail props. Dark space, the bottle lit like film in live smoke,
+   large refined type, and very little else.
+   ========================================================= */
+:root { --edge: 0px; --paper: var(--ink); }
+.airmail, .pmark, .hero__post, .hero__fold, .stamp--jamun, .stamp--mango { display: none !important; }
+.airmail__progress { height: 2px; background: linear-gradient(90deg, var(--pink), var(--gold)); }
+.pcard::after, .ticket::before { content: none; }
+.pcard h3 { padding-right: 0; }
+.scene__kicker { margin: 26px 0 0; padding: 0; border: 0; transform: none; filter: none; font-size: 12px; letter-spacing: .3em; color: rgba(246, 194, 77, .8); }
+
+.hero { background: #050304; }
+.hero__smoke { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; opacity: 0; }
+.hero__smoke.is-fallback { opacity: 1; background: radial-gradient(45% 55% at 50% 50%, #3a0a2c, #120610 60%, #050304); }
+.hero::after { height: 26vh; background: linear-gradient(transparent, var(--ink)); }
+.hero__bottle { left: 50%; top: 50%; height: 80vh; }
+.hero__bottle img { filter: drop-shadow(0 40px 50px rgba(0, 0, 0, .7)); }
+.hero__reflection { opacity: .1; }
+
+/* the two places, set small and vertical at the edges of the frame */
+.hero__side { position: absolute; top: 50%; z-index: 5; margin: 0; writing-mode: vertical-rl; font-size: 11px; font-weight: 600;
+  letter-spacing: .42em; text-transform: uppercase; color: rgba(244, 238, 232, .5); }
+.hero__side--l { left: calc(var(--pad) * .55); transform: translateY(-50%) rotate(180deg); }
+.hero__side--r { right: calc(var(--pad) * .55); transform: translateY(-50%); }
+
+.hero__copy { left: var(--pad); right: auto; top: auto; bottom: clamp(40px, 8vh, 84px); width: min(40vw, 720px); display: block; pointer-events: auto; }
+/* never wider than the space left of the bottle (its body is ~25vh wide at 80vh tall) */
+.hero__title { font-size: clamp(34px, min(4.3vw, 8.2vh, calc((50vw - 12.5vh - var(--pad) - 24px) / 10.6)), 82px); line-height: 1; letter-spacing: -.015em; }
+.hero__cta { left: auto; right: var(--pad); bottom: clamp(40px, 8vh, 84px); width: min(26vw, 360px);
+  flex-direction: column; align-items: flex-end; gap: 22px; text-align: right; }
+.hero__sub { margin: 0; max-width: 30ch; font-size: clamp(15px, 1.05vw, 18px); line-height: 1.65; color: rgba(244, 238, 232, .72); }
+.hero__cta .btn { margin-right: 0; }
+
+@media (max-width: 760px) {
+  .hero__bottle { left: 50%; top: 43%; height: 52vh; }
+  .hero__side, .hero__sub { display: none; }
+  .hero__copy { left: var(--pad); right: var(--pad); width: auto; bottom: 112px; }
+  .hero__title { font-size: 34px; }
+  .hero__cta { left: var(--pad); right: auto; width: auto; bottom: 36px; align-items: flex-start; text-align: left; }
+}
+@media (prefers-reduced-motion: reduce) { .hero__smoke { opacity: 1 !important; } }
+
+
+/* =========================================================
+   THE WHOLE SITE IN ONE MATERIAL
+   Live smoke behind every bottle; dark, lit, quiet.
+   ========================================================= */
+.smoke { position: absolute; inset: 0; width: 100%; height: 100%; z-index: 0; display: block; pointer-events: none; }
+.hero__smoke { z-index: 0; }
+
+/* flavours: each vodka in its own smoke; mango turns dark saffron with cream type */
+.panel--jamun { background: #07030a; }
+.panel--mango { background: #0b0502; color: var(--text); }
+.panel__botanical { opacity: .16; mix-blend-mode: screen; }
+.panel--mango .panel__botanical { filter: none; opacity: .14; }
+.panel__word { color: rgba(255, 255, 255, .045) !important; }
+.panel__title { letter-spacing: -.015em; }
+.panel--jamun .panel__title em { color: var(--mint); }
+.panel--mango .panel__title em { color: var(--gold); }
+.panel--mango .panel__desc { color: rgba(244, 238, 232, .82); }
+.panel__desc { opacity: 1; color: rgba(244, 238, 232, .82); }
+.panel--mango .btn--dark { --bg: var(--gold); --fg: #1a0a02; }
+.stats { border-top: 1px solid rgba(244, 238, 232, .16); padding-top: 18px; }
+.panel--intro { background: radial-gradient(60% 70% at 30% 50%, #1d0a1a, var(--ink) 70%); }
+
+/* story: no clip-art; the smoke changes colour with each chapter, the words lead */
+.mem > .smoke { z-index: 0; }
+.scene__bg { background: transparent !important; }
+.scene__text { bottom: 20vh; max-width: min(720px, 52vw); }
+.scene__text h3 { font-size: clamp(52px, 6.4vw, 118px); letter-spacing: -.02em; }
+.scene__text p:last-child { color: rgba(244, 238, 232, .78); }
+.mem__fill { box-shadow: none; }
+.mem__strip li.is-on::before { box-shadow: 0 0 0 5px rgba(255, 45, 122, .18); }
+
+/* values: quiet words, not huge pink ones */
+.marquee__row { font-size: clamp(44px, 6vw, 108px); }
+.marquee__row--a { color: transparent; -webkit-text-stroke: 1px rgba(244, 238, 232, .32); }
+.marquee__row--a img { opacity: .55; }
+.marquee__row--b { color: rgba(246, 194, 77, .85); }
+
+/* the closing toast: both cards lit by their own smoke */
+.tcard--jamun, .tcard--mango { background: #07030a; color: var(--text); }
+.tcard--mango { background: #0b0502; }
+.tcard__bg > .smoke { border-radius: inherit; }
+.tcard__word { z-index: 1; color: rgba(255, 255, 255, .05) !important; }
+.tcard--mango .tcard__name em { color: var(--gold); }
+.tcard--mango .tcard__desc { color: rgba(244, 238, 232, .8); }
+.tcard--mango .btn--dark { --bg: var(--gold); --fg: #1a0a02; }
+
+/* values: each card lit by its own smoke; the drawn props go, the bottle run stays */
+.val { background: #08060a !important; }
+.val > .smoke { opacity: .55; transition: opacity .9s var(--ease); }
+.val.is-open > .smoke { opacity: 1; }
+.val__run svg:nth-child(3) { filter: none; }
+.val__n, .val__side, .val__body, .val__art { z-index: 1; }
+
+
+/* =========================================================
+   STORY — A WINDOW HOME
+   Each memory is seen through an arched window: the frame is drawn
+   in light, the view rises into it, every layer drifts at its own depth.
+   ========================================================= */
+.scene__num { position: absolute; top: 50%; right: calc(9vw + 72vh * .62 - 7vh); z-index: 0; margin-top: -30vh; pointer-events: none;
+  font: 400 60vh/1 var(--display); letter-spacing: -.04em; color: rgba(244, 238, 232, .018); -webkit-text-stroke: 1px rgba(246, 194, 77, .2); }
+.arch { position: absolute; right: 9vw; top: 50%; margin: -39vh 0 0; height: 72vh; aspect-ratio: .62; z-index: 1; }
+.arch::after { content: ""; position: absolute; left: -30%; right: -30%; top: 100%; height: 9vh; margin-top: -4.5vh; pointer-events: none;
+  background: radial-gradient(closest-side, var(--spill, rgba(255, 170, 80, .22)), transparent); }
+.arch__in { position: absolute; inset: 0; overflow: hidden; border-radius: 50% 50% 0 0 / 31% 31% 0 0; background: #050304; isolation: isolate; }
+.arch__in::after { content: ""; position: absolute; inset: 0; z-index: 9; pointer-events: none; border-radius: inherit;
+  box-shadow: inset 0 0 70px rgba(0, 0, 0, .75); background: linear-gradient(transparent 70%, rgba(0, 0, 0, .55)); }
+.arch__in > * { position: absolute; }
+.arch__sky { inset: 0; }
+.arch__frame { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; z-index: 2; pointer-events: none; }
+.arch__frame .draw { stroke: rgba(246, 194, 77, .75); stroke-width: 1.2; }
+.arch__frame .arch__line2 { stroke: rgba(246, 194, 77, .3); stroke-width: .8; }
+.arch__frame .arch__sill { stroke: rgba(244, 238, 232, .22); stroke-width: .8; }
+
+/* 01 India — a saffron evening, the fruit of home in the foreground */
+.arch--india { --spill: rgba(255, 160, 60, .26); }
+.arch--india .arch__sky { background: linear-gradient(180deg, #0e0407 0%, #2a0c08 26%, #7a2c0c 50%, #e88a2e 66%, #ffc46a 71%, #3a1406 74%, #120604 100%); }
+.arch__sun { left: 50%; top: 46%; width: 62%; aspect-ratio: 1; margin-left: -31%; border-radius: 50%;
+  background: radial-gradient(circle, #fff3cf 0, #ffd27a 18%, rgba(255, 160, 50, .55) 34%, rgba(255, 120, 30, 0) 66%); }
+.arch__ground { left: 0; right: 0; top: 72.5%; bottom: 0; background: linear-gradient(180deg, rgba(255, 170, 70, .5), #1a0804 6%, #0a0302); }
+.arch__mango { top: -6%; right: -24%; width: 82%; height: auto; max-width: none; filter: brightness(1.25) drop-shadow(0 0 10px rgba(255, 190, 90, .35)); }
+.arch__jamun { left: -26%; bottom: 3%; width: 86%; height: auto; max-width: none; filter: brightness(1.2) drop-shadow(0 0 10px rgba(255, 120, 200, .35)); }
+.motes { inset: 0; z-index: 3; }
+.motes i { position: absolute; bottom: -4%; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%; background: #ffd99a; opacity: var(--o);
+  box-shadow: 0 0 6px rgba(255, 200, 120, .9); animation: mote var(--d) linear var(--dl) infinite; }
+@keyframes mote { to { transform: translate3d(var(--dx), -76vh, 0); opacity: 0; } }
+
+/* 02 Canada — a winter night, the maple drawn in light, aurora over the peaks */
+.arch--canada { --spill: rgba(130, 190, 255, .2); }
+.arch--canada .arch__sky { background: linear-gradient(180deg, #01030a 0%, #061227 40%, #0f2b52 72%, #1d4673 100%); }
+.aurora { inset: 0; mix-blend-mode: screen; }
+.aurora i { position: absolute; left: -40%; width: 180%; height: 22%; border-radius: 50%; filter: blur(16px); opacity: .7;
+  background: linear-gradient(90deg, transparent 5%, rgba(110, 255, 200, .45) 35%, rgba(90, 170, 255, .4) 60%, transparent 92%);
+  animation: aurora 16s ease-in-out infinite alternate; }
+.aurora i:nth-child(1) { top: 14%; transform: rotate(-12deg); }
+.aurora i:nth-child(2) { top: 26%; transform: rotate(-6deg); opacity: .45; animation-duration: 21s; animation-delay: -6s; }
+.aurora i:nth-child(3) { top: 8%; transform: rotate(-18deg); opacity: .3; animation-duration: 26s; animation-delay: -11s;
+  background: linear-gradient(90deg, transparent 10%, rgba(180, 120, 255, .4) 45%, rgba(110, 255, 200, .3) 70%, transparent 95%); }
+@keyframes aurora { 0% { translate: -12% 0; } 100% { translate: 12% 6%; } }
+.arch .art-leaf { left: 50%; right: auto; top: 13%; width: 58%; height: auto; aspect-ratio: 1; margin: 0 0 0 -29%; z-index: 2; }
+.arch .art-leaf .leaf-fill { fill: rgba(200, 228, 255, .05); }
+.arch .art-leaf .draw { stroke: rgba(226, 240, 255, .95); stroke-width: 1.4; filter: drop-shadow(0 0 5px rgba(150, 200, 255, .8)); }
+.arch .art-leaf .vein { stroke: rgba(226, 240, 255, .5); stroke-width: .8; }
+.arch .art-peaks { left: 0; right: 0; top: auto; bottom: 0; width: 100%; height: 44%; z-index: 3; -webkit-mask: none; mask: none; }
+.arch .snow { inset: 0; z-index: 4; }
+
+/* 03 The years — dusk over the city, windows lighting one by one */
+.arch--years { --spill: rgba(200, 120, 255, .2); }
+.arch--years .arch__sky { background: linear-gradient(180deg, #04020b 0%, #140a2c 42%, #3a1a58 68%, #7a2e62 84%, #1a0a16 100%); }
+.arch .bokeh { inset: 0; z-index: 1; }
+.arch .art-city { left: 0; right: 0; top: auto; bottom: 0; width: 100%; height: 64%; z-index: 2; }
+.arch .art-city .draw { stroke: rgba(226, 200, 255, .8); stroke-width: 1.4; }
+.trails { left: 0; right: 0; bottom: 3%; height: 8%; z-index: 3; }
+.trails i { position: absolute; left: 0; right: 0; height: 1.5px; background: linear-gradient(90deg, transparent, var(--c, #ff2d7a) 50%, transparent) no-repeat;
+  background-size: 45% 100%; animation: trail 3.2s linear infinite; box-shadow: 0 0 6px rgba(255, 45, 122, .4); }
+.trails i:nth-child(1) { top: 20%; }
+.trails i:nth-child(2) { top: 52%; --c: #f6c24d; animation-duration: 4.4s; animation-direction: reverse; box-shadow: 0 0 6px rgba(246, 194, 77, .35); }
+.trails i:nth-child(3) { top: 82%; animation-duration: 5.6s; animation-delay: -2s; }
+@keyframes trail { from { background-position: -60% 0; } to { background-position: 160% 0; } }
+
+/* 04 + 05 — the shelf gets the same quiet numeral */
+.scene--aisle .scene__num, .scene--home .scene__num { right: calc(8vw + 60vh); }
+
+@media (max-width: 760px) {
+  .scene__num { display: none; }
+  .arch { right: 50%; top: 9vh; margin: 0 calc(42vh * -.31) 0 0; height: 42vh; }
+  .scene__text { bottom: 13vh; }
+  .scene__text h3 { font-size: 36px; margin-bottom: 12px; }
+}
+
+/* =========================================================
+   HOW IT'S MADE — A LIT STAGE
+   Smoke that changes colour with each step, glowing particles in the
+   centre, the step's name engraved large behind them.
+   ========================================================= */
+.made { background: #050304; }
+.made > .smoke { z-index: 0; }
+.made__glow { display: none; }
+.mword { position: absolute; left: 0; right: 0; top: 52%; height: 0; margin: 0; z-index: 1; pointer-events: none;
+  font: 400 min(19vw, 40vh)/1 var(--display); letter-spacing: -.02em; }
+.mword span { position: absolute; left: 0; right: 0; top: -.56em; text-align: center; white-space: nowrap;
+  color: rgba(244, 238, 232, .025); -webkit-text-stroke: 1px rgba(244, 238, 232, .17); }
+.mword i { display: inline-block; font-style: normal; opacity: 0; transform: translateY(.22em) scale(.97); filter: blur(12px);
+  transition: opacity .7s var(--ease), transform 1.1s var(--ease), filter .8s var(--ease); }
+.mword.is-live span.is-on i { opacity: 1; transform: none; filter: blur(0); transition-delay: calc(var(--i) * 55ms); }
+.mpulse { position: absolute; left: 50%; top: 50%; z-index: 1; width: 62vh; height: 62vh; margin: -31vh 0 0 -31vh; border-radius: 50%; pointer-events: none;
+  border: 1px solid rgba(246, 194, 77, .5); opacity: 0; }
+.made__canvas { z-index: 2; }
+.made__final { z-index: 2; }
+.mcalls { z-index: 3; }
+.made__ui { z-index: 3; }
+
+@media (min-width: 861px) {
+  .made__ui { position: absolute; inset: 0; width: auto; display: block; padding: 0; }
+  .made__head { position: absolute; left: var(--pad); top: max(100px, 14vh); max-width: 30vw; }
+  .made__title { font-size: clamp(28px, min(2.6vw, 5vh), 50px); }
+  .made__title em { color: var(--gold); }
+  .msteps { position: absolute; left: var(--pad); bottom: max(48px, 9vh); width: min(26vw, 420px); height: clamp(190px, 32vh, 290px); }
+  .mstep__n { display: flex; align-items: baseline; gap: 10px; margin: 0 0 4px; opacity: 0; font: 400 clamp(40px, min(4.4vw, 8.5vh), 84px)/1 var(--display); letter-spacing: 0; color: var(--gold); }
+  .mstep__n span { font: 600 12px/1 var(--sans); letter-spacing: .3em; color: rgba(244, 238, 232, .45); }
+  .mstep__name { font-size: clamp(26px, min(2.2vw, 4.4vh), 40px); letter-spacing: .01em; }
+  .mstep__text { margin-top: 12px; max-width: 30ch; font-size: clamp(15px, min(1.1vw, 2.2vh), 19px); color: rgba(244, 238, 232, .78); }
+  .mrail { position: absolute; right: var(--pad); bottom: max(48px, 9vh); width: min(30vw, 460px); }
+  .mrail__line { height: 1px; background: rgba(244, 238, 232, .16); }
+  .mrail__labels { margin-top: 14px; }
+  .mrail__labels li { display: flex; flex-direction: column; gap: 6px; font-size: 10.5px; letter-spacing: .26em; }
+  .mrail__labels li b { font: 400 18px/1 var(--display); letter-spacing: 0; color: rgba(246, 194, 77, .4); transition: color .4s; }
+  .mrail__labels li.is-on b { color: var(--gold); }
+}
+@media (max-width: 860px) {
+  .mword { top: 33%; font-size: 26vw; }
+  .mpulse { width: 70vw; height: 70vw; margin: -35vw 0 0 -35vw; }
+  .mrail__labels li b { display: none; }
+}
+@media (prefers-reduced-motion: reduce) { .mword span:first-child i { opacity: 1; transform: none; filter: none; } }
+
+/* the other bottles on the shelf: dark glass with a rim of light, not flat shapes */
+.sil { fill: url(#sil-glass); stroke: rgba(244, 238, 232, .16); stroke-width: 1.5; filter: drop-shadow(0 18px 24px rgba(0, 0, 0, .6)); }
+.shelf::before { content: ""; position: absolute; left: -4%; right: -4%; top: 100%; height: 1px; background: linear-gradient(90deg, transparent, rgba(246, 194, 77, .45), transparent); }
+
+/* =========================================================
+   VALUE CARDS — a lit subject in every card
+   ========================================================= */
+.val__art { opacity: .35; }
+.val.is-open .val__art { opacity: 1; }
+/* Canada: the maple drawn in light over a line of peaks, snow in the air */
+.val__leaf { right: 9%; top: 9%; height: 60%; filter: drop-shadow(0 0 6px rgba(150, 200, 255, .75)); }
+.val__leaf path { fill: rgba(200, 228, 255, 0); stroke: rgba(230, 242, 255, .95); stroke-width: 1.3; stroke-dasharray: 1; stroke-dashoffset: 1;
+  transition: stroke-dashoffset 2.2s cubic-bezier(.6, 0, .2, 1) .2s, fill 1.2s ease 1.6s; }
+.val__leaf .vein { fill: none; stroke: rgba(230, 242, 255, .5); stroke-width: .7; transition-delay: .9s; }
+.val.is-open .val__leaf path { stroke-dashoffset: 0; fill: rgba(200, 228, 255, .06); }
+.val.is-open .val__leaf .vein { fill: none; }
+.val__peaks { position: absolute; left: 34%; right: 0; bottom: 0; width: 66%; height: 26%; overflow: visible; }
+.val__peaks path { fill: none; stroke: rgba(210, 230, 255, .7); stroke-width: 1.2; vector-effect: non-scaling-stroke; stroke-dasharray: 1; stroke-dashoffset: 1;
+  transition: stroke-dashoffset 2.4s cubic-bezier(.6, 0, .2, 1) .4s; }
+.val__peaks .far { stroke: rgba(210, 230, 255, .3); }
+.val.is-open .val__peaks path { stroke-dashoffset: 0; }
+/* India: the fruit of home before a low saffron sun */
+.val__sun { position: absolute; right: 12%; top: 16%; width: 36%; aspect-ratio: 1; border-radius: 50%; max-width: 380px;
+  background: radial-gradient(circle, rgba(255, 238, 200, .95) 0, rgba(255, 196, 100, .75) 22%, rgba(255, 140, 40, .25) 46%, transparent 68%);
+  transform: translateY(30%); transition: transform 2s var(--ease); }
+.val.is-open .val__sun { transform: none; }
+.val__jamun, .val__mango { -webkit-mask-image: none; mask-image: none; transition: transform 1.6s var(--ease); }
+.val__jamun { right: 2%; top: auto; bottom: -6%; height: 70%; filter: brightness(1.25) drop-shadow(0 0 10px rgba(255, 120, 200, .45)); transform: translateY(10%); }
+.val__mango { right: 26%; top: -4%; height: 62%; filter: brightness(1.25) drop-shadow(0 0 10px rgba(255, 190, 90, .45)); transform: translateY(-10%); }
+.val.is-open .val__jamun, .val.is-open .val__mango { transform: none; }
+/* Small batch: a short run of glass, the Kalaghoda bottle lit in the middle */
+.val__run { bottom: 16%; height: 62%; gap: 16px; border-bottom: 1px solid rgba(246, 194, 77, .45); }
+.val__run svg { fill: url(#sil-glass); stroke: rgba(244, 238, 232, .2); stroke-width: 2; filter: drop-shadow(0 14px 18px rgba(0, 0, 0, .6)); }
+.val__hero { position: relative; z-index: 1; height: 100%; width: auto; max-width: none; filter: drop-shadow(0 18px 26px rgba(0, 0, 0, .7)); }
+.val__spot { position: absolute; left: 50%; bottom: 0; width: 46%; height: 170%; margin-left: -23%; pointer-events: none; z-index: 0;
+  background: linear-gradient(to bottom, rgba(255, 220, 150, 0), rgba(255, 220, 150, .2)); clip-path: polygon(40% 0, 60% 0, 100% 100%, 0 100%); opacity: 0; transition: opacity 1.2s ease .3s; }
+.val.is-open .val__spot { opacity: 1; }
+/* Smooth & vibrant: the label itself, close and lit, with bubbles rising */
+.val__bottle { position: absolute; right: 6%; top: -8%; height: 124%; width: auto; max-width: none; transform: rotate(9deg) translateY(6%);
+  filter: drop-shadow(0 30px 40px rgba(0, 0, 0, .7)); transition: transform 1.8s var(--ease); }
+.val.is-open .val__bottle { transform: rotate(9deg); }
+.bub { position: absolute; bottom: -6%; left: var(--x); width: var(--s); height: var(--s); border-radius: 50%; opacity: 0;
+  border: 1px solid rgba(255, 220, 235, .55); background: radial-gradient(circle at 32% 30%, rgba(255, 255, 255, .7) 0 12%, transparent 30%);
+  animation: bub var(--d) linear var(--dl) infinite; animation-play-state: paused; }
+.val.is-open .bub { animation-play-state: running; }
+@keyframes bub { 0% { opacity: 0; transform: translate3d(0, 0, 0); } 12% { opacity: .8; } 85% { opacity: .5; } 100% { opacity: 0; transform: translate3d(var(--dx), -560px, 0); } }
+@media (max-width: 760px) {
+  .val__leaf { height: 46%; }
+  .val__jamun { height: 52%; }
+  .val__mango { height: 44%; right: 34%; }
+  .val__run { height: 40%; bottom: 46%; }
+  .val__bottle { height: 92%; top: -4%; right: 2%; }
+}
+
+
+/* =========================================================
+   STORY — FIVE FILM CHAPTERS
+   Full-bleed footage, graded to each memory; the words sit
+   in the shadow on the left; a slow push on every shot.
+   ========================================================= */
+.scene__art { overflow: hidden; background: #050304; }
+.scene__film { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 50%; }
+.scene__tint { position: absolute; inset: 0; pointer-events: none; }
+.scene__shade { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(5, 3, 4, .92) 0%, rgba(5, 3, 4, .66) 28%, rgba(5, 3, 4, .14) 60%, rgba(5, 3, 4, .3) 100%),
+              linear-gradient(0deg, rgba(5, 3, 4, .9) 0%, transparent 32%), linear-gradient(180deg, rgba(5, 3, 4, .6), transparent 24%); }
+.scene__text { z-index: 3; }
+.scene__text h3 { text-shadow: 0 2px 30px rgba(0, 0, 0, .5); }
+
+.scene--india .scene__film { object-position: 70% 50%; filter: saturate(1.12) contrast(1.08) brightness(.88); }
+.scene--india .scene__tint { background: radial-gradient(60% 70% at 70% 45%, rgba(255, 120, 40, .18), transparent 70%); mix-blend-mode: screen; }
+.scene--canada .scene__film { filter: brightness(.62) saturate(.5) contrast(1.12); }
+.scene--canada .scene__tint { background: #1c3f78; mix-blend-mode: multiply; opacity: .55; }
+.scene--years .scene__film { filter: brightness(.82) saturate(1.25) contrast(1.06); }
+.scene--years .scene__tint { background: linear-gradient(120deg, rgba(110, 50, 200, .35), rgba(255, 45, 122, .18)); mix-blend-mode: soft-light; }
+.scene--aisle .scene__film { filter: grayscale(.9) brightness(.5) contrast(1.15); }
+.scene--aisle .scene__tint { background: rgba(20, 16, 18, .25); }
+.scene--home .scene__film { filter: brightness(.95) contrast(1.05); }
+.scene--home .scene__tint { background: radial-gradient(45% 60% at 78% 60%, rgba(255, 45, 122, .22), transparent 70%); mix-blend-mode: screen; }
+.scene--home .shelf { right: 10vw; gap: 0; padding: 0; z-index: 2; }
+.scene--home .shelf::before, .scene--home .shelf::after { display: none; }
+
+@media (max-width: 760px) {
+  .scene__shade { background: linear-gradient(0deg, rgba(5, 3, 4, .95) 0%, rgba(5, 3, 4, .7) 34%, transparent 62%), linear-gradient(180deg, rgba(5, 3, 4, .6), transparent 22%); }
+  .scene--india .scene__film { object-position: 56% 50%; }
+  .scene--home .shelf { right: 50%; }
+}
+
+
+/* =========================================================
+   HOW IT'S MADE — FOUR FILMS
+   Grain at sunset · clear spirit · colour infusing · the bottle
+   before pink ink. Soft-edged wipes, a slow push, a flare of light.
+   ========================================================= */
+.made > .smoke, .mcalls, .mpulse { display: none !important; }
+.made__canvas { visibility: hidden; }
+.mfilm { position: absolute; inset: 0; z-index: 1; overflow: hidden; background: #050304; }
+.mfilm__v { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; transform-origin: 50% 55%; --r: 0;
+  -webkit-mask-image: linear-gradient(100deg, #000 calc(var(--r) * 140% - 40%), transparent calc(var(--r) * 140% - 5%));
+  mask-image: linear-gradient(100deg, #000 calc(var(--r) * 140% - 40%), transparent calc(var(--r) * 140% - 5%)); }
+.mfilm__v--source { filter: brightness(.8) contrast(1.08) saturate(1.15) sepia(.18); }
+.mfilm__v--distill { filter: brightness(.9) contrast(1.15); }
+.mfilm__v--infuse { filter: brightness(.8) contrast(1.06); }
+.mfilm__v--bottle { filter: brightness(.85); object-position: 62% 50%; }
+.mfilm__shade { position: absolute; inset: 0; pointer-events: none;
+  background: linear-gradient(90deg, rgba(5, 3, 4, .88) 0%, rgba(5, 3, 4, .5) 26%, transparent 52%, transparent 70%, rgba(5, 3, 4, .55) 100%),
+              linear-gradient(0deg, rgba(5, 3, 4, .85) 0%, transparent 30%), linear-gradient(180deg, rgba(5, 3, 4, .7) 0%, transparent 26%),
+              radial-gradient(120% 90% at 50% 50%, transparent 55%, rgba(0, 0, 0, .55)); }
+.mfilm__leak { position: absolute; top: -20%; left: 0; width: 46vw; height: 140%; pointer-events: none; opacity: 0; mix-blend-mode: screen;
+  background: radial-gradient(closest-side, rgba(255, 200, 130, .55), rgba(255, 90, 60, .22) 45%, transparent); filter: blur(30px); transform: translateX(-30vw); }
+.mfilm .mem__grain { z-index: 2; }
+.mword { z-index: 2; }
+.mword span { color: rgba(255, 255, 255, .03); -webkit-text-stroke: 1px rgba(255, 255, 255, .26); }
+.made__final { z-index: 3; filter: drop-shadow(0 40px 60px rgba(0, 0, 0, .75)); }
+.made__ui { z-index: 4; }
+.made__ui, .mstep__text, .made__title { text-shadow: 0 2px 24px rgba(0, 0, 0, .55); }
+@media (max-width: 860px) {
+  .mfilm__shade { background: linear-gradient(0deg, rgba(5, 3, 4, .95) 0%, rgba(5, 3, 4, .6) 40%, transparent 65%), linear-gradient(180deg, rgba(5, 3, 4, .6), transparent 25%); }
+  .mfilm__leak { width: 90vw; }
 }

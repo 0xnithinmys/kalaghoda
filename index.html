@@ -19,6 +19,7 @@
   <div class="cursor" aria-hidden="true"><span class="cursor__label"></span></div>
   <div class="cursor-dot" aria-hidden="true"></div>
 
+
   <!-- ===================== AGE GATE ===================== -->
   <div class="gate" id="gate" role="dialog" aria-modal="true" aria-labelledby="gate-title">
     <div class="gate__half gate__half--top"></div>
@@ -54,11 +55,8 @@
     <!-- ===================== HERO ===================== -->
     <section class="hero" id="hero">
       <canvas class="hero__particles" id="particles" aria-hidden="true"></canvas>
-      <div class="hero__spot" aria-hidden="true"></div>
-      <div class="hero__glow" aria-hidden="true"></div>
-
-      <!-- The name, as big as the screen allows, behind the bottle -->
-      <div class="hero__word" aria-hidden="true" data-depth="0.1"><span class="hw"><span class="hw__in">K</span></span><span class="hw"><span class="hw__in">A</span></span><span class="hw"><span class="hw__in">L</span></span><span class="hw"><span class="hw__in">A</span></span><i class="hw-br"></i><span class="hw"><span class="hw__in">G</span></span><span class="hw"><span class="hw__in">H</span></span><span class="hw"><span class="hw__in">O</span></span><span class="hw"><span class="hw__in">D</span></span><span class="hw"><span class="hw__in">A</span></span></div>
+      <!-- live smoke, lit from behind the bottle (js/smoke.js) -->
+      <canvas class="hero__smoke smoke" data-smoke="hero" aria-hidden="true"></canvas>
 
       <div class="hero__bottle">
         <div class="hero__bottle-scroll">
@@ -71,25 +69,17 @@
         </div>
       </div>
 
+      <p class="hero__side hero__side--l" aria-hidden="true">Crafted in Canada</p>
+      <p class="hero__side hero__side--r" aria-hidden="true">Inspired by India</p>
+
       <div class="hero__copy">
         <h1 class="hero__title split">Bold Indian flavour,<br /><em>distilled for Canada.</em></h1>
       </div>
 
       <div class="hero__cta">
-        <!-- where it is made and where it comes from, joined by the horse -->
-        <p class="origin">
-          <span class="origin__side"><small>Crafted in</small><b>Canada</b></span>
-          <span class="origin__link" aria-hidden="true"><i></i><img src="assets/logo-nav.webp" alt="" width="176" height="195" /><i></i></span>
-          <span class="origin__side origin__side--in"><small>Inspired by</small><b>India</b></span>
-        </p>
-        <a class="btn btn--pink magnetic" href="#flavours" data-cursor="Shop">Shop the vodkas</a>
+        <p class="hero__sub">Real Jamun and Kesari Mango, Canadian grain, small batch.</p>
+        <a class="btn btn--pink btn--trail magnetic" href="#flavours" data-cursor="Shop">Shop the vodkas</a>
       </div>
-
-      <nav class="hero__list" aria-label="Signature vodkas">
-        <p class="eyebrow eyebrow--pink">Signature vodkas</p>
-        <a class="hl hl--jamun" href="#flavours" data-cursor="View"><span class="hl__n">01</span><span class="hl__name">Jamun <em>Vodka</em></span><img src="assets/jamun-bottle.png" alt="" width="276" height="741" /><span class="hl__go" aria-hidden="true">→</span></a>
-        <a class="hl hl--mango" href="#flavours" data-cursor="View"><span class="hl__n">02</span><span class="hl__name">Mango <em>Vodka</em></span><img src="assets/mango-bottle.png" alt="" width="274" height="741" /><span class="hl__go" aria-hidden="true">→</span></a>
-      </nav>
 
       <div class="hero__duo" aria-hidden="true">
         <div class="hero__duo-left">Indian<br />flavours.</div>
@@ -104,17 +94,16 @@
       <div class="flavours__track">
 
         <div class="panel panel--intro">
-          <p class="eyebrow eyebrow--pink">Signature vodkas</p>
           <h2 class="big-title">Jamun <em>&amp;</em><br />Mango.</h2>
           <p class="panel__hint">Keep scrolling <span>→</span></p>
         </div>
 
         <article class="panel panel--jamun" aria-labelledby="jamun-title">
+          <canvas class="smoke" data-smoke="jamun" aria-hidden="true"></canvas>
           <div class="panel__word" aria-hidden="true">JAMUN</div>
           <img class="panel__botanical" src="assets/botanical-jamun.png" alt="" aria-hidden="true" />
           <div class="panel__bottle"><img src="assets/jamun-bottle.png" alt="Kalaghoda Jamun Vodka bottle" width="276" height="741" /></div>
           <div class="panel__info">
-            <p class="eyebrow">Signature vodka</p>
             <h2 id="jamun-title" class="panel__title">Jamun <em>Vodka</em></h2>
             <p class="panel__desc">The distinctive, rich flavour of Indian jamun fruit, crafted with Canadian grains into a smooth vodka. Bold, vibrant and refreshingly unique.</p>
             <dl class="stats"><div><dt>40%</dt><dd>ABV</dd></div><div><dt>750</dt><dd>ML</dd></div></dl>
@@ -123,11 +112,11 @@
         </article>
 
         <article class="panel panel--mango" aria-labelledby="mango-title">
+          <canvas class="smoke" data-smoke="mango" aria-hidden="true"></canvas>
           <div class="panel__word" aria-hidden="true">MANGO</div>
           <img class="panel__botanical" src="assets/botanical-mango-large.png" alt="" aria-hidden="true" />
           <div class="panel__bottle"><img src="assets/mango-bottle.png" alt="Kalaghoda Mango Vodka bottle" width="274" height="741" /></div>
           <div class="panel__info">
-            <p class="eyebrow">Signature vodka</p>
             <h2 id="mango-title" class="panel__title">Mango <em>Vodka</em></h2>
             <p class="panel__desc">The vibrant, tropical flavour of Kesari mango, crafted with Canadian grains into a smooth vodka. Bright, refreshing and naturally fruit-forward.</p>
             <dl class="stats"><div><dt>40%</dt><dd>ABV</dd></div><div><dt>750</dt><dd>ML</dd></div></dl>
@@ -142,22 +131,28 @@
     <!-- ===================== STORY ===================== -->
     <section class="story" id="story" aria-labelledby="story-title">
       <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+        <defs>
+          <linearGradient id="sil-glass" x1="0" y1="0" x2="1" y2="0">
+            <stop offset="0" stop-color="#0c090d" /><stop offset=".12" stop-color="#2a2230" /><stop offset=".3" stop-color="#141016" />
+            <stop offset=".78" stop-color="#110d13" /><stop offset=".93" stop-color="#3a2f3e" /><stop offset="1" stop-color="#0c090d" />
+          </linearGradient>
+        </defs>
         <symbol id="silhouette" viewBox="24 0 152 500"><path d="M84 8 H116 V92 C116 118 172 128 172 182 V468 Q172 492 148 492 H52 Q28 492 28 468 V182 C28 128 84 118 84 92 Z" /></symbol>
       </svg>
 
       <div class="mem">
+        <!-- one smoke field behind every chapter; its colour follows the chapter on screen -->
+        <canvas class="smoke" data-smoke="story" aria-hidden="true"></canvas>
         <!-- opening frame -->
         <div class="mem__intro">
-          <p class="eyebrow eyebrow--pink">Our story</p>
           <h2 class="story__title" id="story-title">It started with missing the taste of home.</h2>
         </div>
 
-        <!-- 01 India -->
         <article class="scene scene--india">
-          <div class="scene__bg"></div>
           <div class="scene__art">
-            <img class="art-jamun" src="assets/botanical-jamun.png" alt="" />
-            <img class="art-mango" src="assets/botanical-mango-large.png" alt="" />
+            <video class="scene__film" src="assets/video/india.mp4" poster="assets/video/india.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+            <span class="scene__tint" aria-hidden="true"></span>
+            <span class="scene__shade" aria-hidden="true"></span>
           </div>
           <div class="scene__text">
             <p class="scene__kicker">01 · India</p>
@@ -166,32 +161,11 @@
           </div>
         </article>
 
-        <!-- 02 Canada -->
         <article class="scene scene--canada">
-          <div class="scene__bg"></div>
           <div class="scene__art">
-            <img class="art-memory" src="assets/botanical-jamun.png" alt="" />
-            <svg class="art-leaf" viewBox="0 0 200 200" aria-hidden="true">
-              <path class="leaf-fill" d="M100 5 L112 30 L122 24 L118 62 L140 44 L146 56 L170 50 L160 78 L180 86 L142 112 L148 126 L110 120 L104 150 L104 195 L96 195 L96 150 L90 120 L52 126 L58 112 L20 86 L40 78 L30 50 L54 56 L60 44 L82 62 L78 24 L88 30 Z" />
-              <path class="draw" pathLength="1" d="M100 5 L112 30 L122 24 L118 62 L140 44 L146 56 L170 50 L160 78 L180 86 L142 112 L148 126 L110 120 L104 150 L104 195 L96 195 L96 150 L90 120 L52 126 L58 112 L20 86 L40 78 L30 50 L54 56 L60 44 L82 62 L78 24 L88 30 Z" />
-              <path class="draw vein" pathLength="1" d="M100 150 V22" />
-              <path class="draw vein" pathLength="1" d="M100 128 L166 56" />
-              <path class="draw vein" pathLength="1" d="M100 128 L34 56" />
-              <path class="draw vein" pathLength="1" d="M100 138 L174 88" />
-              <path class="draw vein" pathLength="1" d="M100 138 L26 88" />
-            </svg>
-            <svg class="art-peaks" viewBox="0 0 1600 260" preserveAspectRatio="none" aria-hidden="true">
-              <defs>
-                <linearGradient id="pk-back" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#1d3352" /><stop offset="1" stop-color="#0b1422" /></linearGradient>
-                <linearGradient id="pk-front" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#0f1b2c" /><stop offset="1" stop-color="#080d16" /></linearGradient>
-              </defs>
-              <path class="pk-fill" fill="url(#pk-back)" d="M0 150 L120 112 L210 134 L330 58 L430 122 L520 96 L640 142 L760 68 L880 128 L980 36 L1100 118 L1190 92 L1300 140 L1420 52 L1520 114 L1600 96 L1600 260 L0 260 Z" />
-              <path class="win cap" d="M294 81 L310 73 L326 83 L341 73 L357 75 L330 58 Z" /><path class="win cap" d="M724 90 L741 83 L758 92 L775 82 L792 84 L760 68 Z" /><path class="win cap" d="M950 64 L966 56 L981 66 L997 56 L1012 58 L980 36 Z" /><path class="win cap" d="M1384 78 L1400 70 L1416 79 L1431 67 L1447 69 L1420 52 Z" />
-              <path class="draw pk-ridge" pathLength="1" d="M0 150 L120 112 L210 134 L330 58 L430 122 L520 96 L640 142 L760 68 L880 128 L980 36 L1100 118 L1190 92 L1300 140 L1420 52 L1520 114 L1600 96" />
-              <path class="pk-fill" fill="url(#pk-front)" d="M0 206 L150 168 L270 192 L410 152 L560 198 L700 170 L860 208 L1000 164 L1150 202 L1290 156 L1440 194 L1600 172 L1600 260 L0 260 Z" />
-              <path class="draw pk-ridge pk-ridge--front" pathLength="1" d="M0 206 L150 168 L270 192 L410 152 L560 198 L700 170 L860 208 L1000 164 L1150 202 L1290 156 L1440 194 L1600 172" />
-            </svg>
-            <div class="snow" aria-hidden="true"></div>
+            <video class="scene__film" src="assets/video/canada.mp4" poster="assets/video/canada.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+            <span class="scene__tint" aria-hidden="true"></span>
+            <span class="scene__shade" aria-hidden="true"></span>
           </div>
           <div class="scene__text">
             <p class="scene__kicker">02 · Canada</p>
@@ -200,12 +174,11 @@
           </div>
         </article>
 
-        <!-- 03 The years -->
         <article class="scene scene--years">
-          <div class="scene__bg"></div>
           <div class="scene__art">
-            <div class="bokeh" aria-hidden="true"></div>
-            <svg class="art-city" viewBox="0 0 640 320" preserveAspectRatio="xMidYMax meet" aria-hidden="true"></svg>
+            <video class="scene__film" src="assets/video/years.mp4" poster="assets/video/years.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+            <span class="scene__tint" aria-hidden="true"></span>
+            <span class="scene__shade" aria-hidden="true"></span>
           </div>
           <div class="scene__text">
             <p class="scene__kicker">03 · The years</p>
@@ -214,16 +187,11 @@
           </div>
         </article>
 
-        <!-- 04 The spirits aisle -->
         <article class="scene scene--aisle">
-          <div class="scene__bg"></div>
           <div class="scene__art">
-            <div class="shelf">
-              <svg class="sil" style="--h:.74"><use href="#silhouette" /></svg>
-              <svg class="sil" style="--h:.88"><use href="#silhouette" /></svg>
-              <div class="shelf__slot"><span class="shelf__light"></span></div>
-              <svg class="sil" style="--h:.8"><use href="#silhouette" /></svg>
-            </div>
+            <video class="scene__film" src="assets/video/aisle.mp4" poster="assets/video/aisle.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+            <span class="scene__tint" aria-hidden="true"></span>
+            <span class="scene__shade" aria-hidden="true"></span>
           </div>
           <div class="scene__text">
             <p class="scene__kicker">04 · The spirits aisle</p>
@@ -232,15 +200,13 @@
           </div>
         </article>
 
-        <!-- 05 Kalaghoda -->
         <article class="scene scene--home">
-          <div class="scene__bg"></div>
           <div class="scene__art">
+            <video class="scene__film" src="assets/video/home.mp4" poster="assets/video/home.jpg" muted loop playsinline preload="auto" aria-hidden="true"></video>
+            <span class="scene__tint" aria-hidden="true"></span>
+            <span class="scene__shade" aria-hidden="true"></span>
             <div class="shelf">
-              <svg class="sil" style="--h:.74"><use href="#silhouette" /></svg>
-              <svg class="sil" style="--h:.88"><use href="#silhouette" /></svg>
               <div class="shelf__slot"><span class="shelf__light"></span><img class="shelf__bottle" src="assets/kalaghoda-bottle.webp" alt="Kalaghoda vodka bottle" /></div>
-              <svg class="sil" style="--h:.8"><use href="#silhouette" /></svg>
             </div>
           </div>
           <div class="scene__text">
@@ -263,7 +229,19 @@
     <!-- ===================== HOW IT'S MADE ===================== -->
     <!-- one cloud of particles becomes grain, spirit, fruit, then the bottle -->
     <section class="made" id="made" aria-labelledby="made-title">
+      <!-- four films, one per step: each is wiped in by the scroll with a soft edge and a flare of light -->
+      <div class="mfilm" aria-hidden="true">
+        <video class="mfilm__v mfilm__v--source" src="assets/video/source.mp4" poster="assets/video/source.jpg" muted loop playsinline preload="auto"></video>
+        <video class="mfilm__v mfilm__v--distill" src="assets/video/distill.mp4" poster="assets/video/distill.jpg" muted loop playsinline preload="auto"></video>
+        <video class="mfilm__v mfilm__v--infuse" src="assets/video/infuse.mp4" poster="assets/video/infuse.jpg" muted loop playsinline preload="auto"></video>
+        <video class="mfilm__v mfilm__v--bottle" src="assets/video/bottle.mp4" poster="assets/video/bottle.jpg" muted loop playsinline preload="auto"></video>
+        <span class="mfilm__shade"></span>
+        <span class="mfilm__leak"></span>
+        <span class="mem__grain"></span>
+      </div>
       <div class="made__glow" aria-hidden="true"></div>
+      <p class="mword" aria-hidden="true"><span class="is-on">Source</span><span>Distill</span><span>Infuse</span><span>Bottle</span></p>
+      <span class="mpulse" aria-hidden="true"></span>
       <canvas class="made__canvas" aria-hidden="true"></canvas>
       <img class="made__final" src="assets/kalaghoda-bottle.webp" alt="Kalaghoda vodka bottle" />
 
@@ -281,7 +259,6 @@
 
       <div class="made__ui">
         <header class="made__head">
-          <p class="eyebrow eyebrow--pink">How it's made</p>
           <h2 class="made__title" id="made-title">From grain to glass, <em>India to Canada.</em></h2>
         </header>
 
@@ -311,7 +288,7 @@
         <div class="mrail" aria-hidden="true">
           <div class="mrail__line"><i></i></div>
           <ol class="mrail__labels">
-            <li class="is-on">Source</li><li>Distill</li><li>Infuse</li><li>Bottle</li>
+            <li class="is-on"><b>01</b>Source</li><li><b>02</b>Distill</li><li><b>03</b>Infuse</li><li><b>04</b>Bottle</li>
           </ol>
         </div>
       </div>
@@ -322,7 +299,6 @@
     <section class="pours" id="pours" aria-labelledby="pours-title">
       <header class="pours__head">
         <div>
-          <p class="eyebrow eyebrow--pink">Curated pours</p>
           <h2 class="pours__title" id="pours-title">Cocktail recipes</h2>
         </div>
         <svg class="badge" viewBox="0 0 200 200" aria-hidden="true">
@@ -391,15 +367,19 @@
       <!-- four panels: the open one grows and shows its artwork -->
       <div class="vals">
         <article class="val val--canada is-open" tabindex="0">
+          <canvas class="smoke" data-smoke="canada" aria-hidden="true"></canvas>
           <div class="val__art" aria-hidden="true">
-            <svg class="val__leaf" viewBox="0 0 200 200"><path d="M100 5 L112 30 L122 24 L118 62 L140 44 L146 56 L170 50 L160 78 L180 86 L142 112 L148 126 L110 120 L104 150 L104 195 L96 195 L96 150 L90 120 L52 126 L58 112 L20 86 L40 78 L30 50 L54 56 L60 44 L82 62 L78 24 L88 30 Z" /><path class="vein" d="M100 150 V22 M100 128 L166 56 M100 128 L34 56 M100 138 L174 88 M100 138 L26 88" /></svg>
+            <svg class="val__leaf" viewBox="0 0 200 200"><path pathLength="1" d="M100 5 L112 30 L122 24 L118 62 L140 44 L146 56 L170 50 L160 78 L180 86 L142 112 L148 126 L110 120 L104 150 L104 195 L96 195 L96 150 L90 120 L52 126 L58 112 L20 86 L40 78 L30 50 L54 56 L60 44 L82 62 L78 24 L88 30 Z" /><path class="vein" pathLength="1" d="M100 150 V22 M100 128 L166 56 M100 128 L34 56 M100 138 L174 88 M100 138 L26 88" /></svg>
+            <svg class="val__peaks" viewBox="0 0 600 120" preserveAspectRatio="none"><path class="far" pathLength="1" d="M0 112 L90 92 L170 104 L260 78 L340 100 L420 82 L520 104 L600 90" /><path pathLength="1" d="M0 98 L70 70 L120 82 L190 30 L250 74 L300 56 L370 88 L440 36 L500 72 L560 58 L600 68" /></svg>
           </div>
           <span class="val__n">01</span>
           <span class="val__side" aria-hidden="true">Crafted in Canada</span>
           <div class="val__body"><h3>Crafted in <em>Canada</em></h3><p>Crafted with Canadian grain and carefully finished in small batches.</p></div>
         </article>
         <article class="val val--india" tabindex="0">
+          <canvas class="smoke" data-smoke="india" aria-hidden="true"></canvas>
           <div class="val__art" aria-hidden="true">
+            <span class="val__sun"></span>
             <img class="val__mango" src="assets/botanical-mango-large.png" alt="" />
             <img class="val__jamun" src="assets/botanical-jamun.png" alt="" />
           </div>
@@ -408,9 +388,11 @@
           <div class="val__body"><h3>Inspired by <em>India</em></h3><p>Real Jamun. Real Kesari Mango. Real fruit — not artificial flavouring.</p></div>
         </article>
         <article class="val val--batch" tabindex="0">
+          <canvas class="smoke" data-smoke="years" aria-hidden="true"></canvas>
           <div class="val__art" aria-hidden="true">
             <div class="val__run">
-              <svg style="--h:.62"><use href="#silhouette" /></svg><svg style="--h:.8"><use href="#silhouette" /></svg><svg style="--h:1"><use href="#silhouette" /></svg><svg style="--h:.8"><use href="#silhouette" /></svg><svg style="--h:.62"><use href="#silhouette" /></svg>
+              <span class="val__spot"></span>
+              <svg style="--h:.62"><use href="#silhouette" /></svg><svg style="--h:.8"><use href="#silhouette" /></svg><img class="val__hero" src="assets/kalaghoda-bottle.webp" alt="" /><svg style="--h:.8"><use href="#silhouette" /></svg><svg style="--h:.62"><use href="#silhouette" /></svg>
             </div>
           </div>
           <span class="val__n">03</span>
@@ -418,10 +400,10 @@
           <div class="val__body"><h3>Small <em>batch</em></h3><p>Carefully crafted and bottled in limited small-batch runs.</p></div>
         </article>
         <article class="val val--vibrant" tabindex="0">
+          <canvas class="smoke" data-smoke="home" aria-hidden="true"></canvas>
           <div class="val__art" aria-hidden="true">
-            <i class="ring" style="--s:150px;--x:62%;--y:30%;--c:#ff2d7a"></i><i class="ring" style="--s:90px;--x:80%;--y:52%;--c:#3ad6e8"></i>
-            <i class="ring" style="--s:56px;--x:58%;--y:62%;--c:#f6c24d"></i><i class="ring" style="--s:120px;--x:84%;--y:20%;--c:#9fe0bd"></i>
-            <i class="ring ring--eye" style="--s:70px;--x:72%;--y:42%;--c:#3ad6e8"></i><i class="ring" style="--s:34px;--x:90%;--y:70%;--c:#ff2d7a"></i>
+            <img class="val__bottle" src="assets/kalaghoda-bottle.webp" alt="" />
+            <i class="bub" style="--x:58%;--s:7px;--d:8.3s;--dl:-0.7s;--dx:2px"></i><i class="bub" style="--x:60%;--s:6px;--d:7.5s;--dl:-0.4s;--dx:-3px"></i><i class="bub" style="--x:44%;--s:6px;--d:7.1s;--dl:-8.3s;--dx:-18px"></i><i class="bub" style="--x:53%;--s:12px;--d:9.7s;--dl:-5.8s;--dx:-5px"></i><i class="bub" style="--x:95%;--s:6px;--d:9.3s;--dl:-2.9s;--dx:-17px"></i><i class="bub" style="--x:47%;--s:8px;--d:9.1s;--dl:-1.8s;--dx:4px"></i><i class="bub" style="--x:76%;--s:9px;--d:7.7s;--dl:-0.6s;--dx:-21px"></i><i class="bub" style="--x:52%;--s:12px;--d:7.1s;--dl:-3.1s;--dx:4px"></i><i class="bub" style="--x:65%;--s:8px;--d:9.0s;--dl:-7.0s;--dx:-12px"></i><i class="bub" style="--x:72%;--s:11px;--d:9.4s;--dl:-7.3s;--dx:-10px"></i><i class="bub" style="--x:95%;--s:6px;--d:7.1s;--dl:-7.6s;--dx:-17px"></i><i class="bub" style="--x:67%;--s:5px;--d:8.3s;--dl:-7.6s;--dx:4px"></i><i class="bub" style="--x:89%;--s:8px;--d:8.5s;--dl:-5.9s;--dx:4px"></i><i class="bub" style="--x:66%;--s:14px;--d:9.7s;--dl:-4.7s;--dx:8px"></i><i class="bub" style="--x:43%;--s:13px;--d:8.2s;--dl:-9.9s;--dx:15px"></i><i class="bub" style="--x:56%;--s:9px;--d:8.3s;--dl:-0.2s;--dx:-2px"></i>
           </div>
           <span class="val__n">04</span>
           <span class="val__side" aria-hidden="true">Smooth &amp; vibrant</span>
@@ -437,7 +419,6 @@
       <div class="partners__shade" aria-hidden="true"></div>
 
       <div class="partners__head">
-        <p class="eyebrow eyebrow--pink">Restaurant &amp; bar partners</p>
         <h2 class="partners__title" id="partners-title">Where to drink <em>Kalaghoda</em></h2>
         <p class="partners__sub">Pour Kalaghoda with dinner at the Indian kitchens and bars that serve it.</p>
       </div>
@@ -467,14 +448,12 @@
     <footer class="footer">
       <div class="fend">
         <header class="fend__head">
-          <p class="eyebrow eyebrow--pink">Crafted in Canada · Inspired by India</p>
           <h2 class="footer__title">Two worlds, <em>one glass.</em></h2>
         </header>
         <div class="toast">
           <a class="tcard tcard--jamun" href="https://kalaghoda.ca/jamun-vodka" data-cursor="Buy">
-            <span class="tcard__bg" aria-hidden="true"><span class="tcard__word">JAMUN</span></span>
+            <span class="tcard__bg" aria-hidden="true"><canvas class="smoke" data-smoke="tjamun" aria-hidden="true"></canvas><span class="tcard__word">JAMUN</span></span>
             <span class="tcard__txt">
-              <span class="tcard__k">Signature vodka</span>
               <span class="tcard__name">Jamun <em>Vodka</em></span>
               <span class="tcard__desc">Bold, vibrant and refreshingly unique.</span>
               <span class="tcard__meta">40% ABV · 750 ML</span>
@@ -483,9 +462,8 @@
             <span class="tcard__bw"><img src="assets/jamun-bottle.png" alt="" width="276" height="741" /></span>
           </a>
           <a class="tcard tcard--mango" href="https://kalaghoda.ca/mango-vodka" data-cursor="Buy">
-            <span class="tcard__bg" aria-hidden="true"><span class="tcard__word">MANGO</span></span>
+            <span class="tcard__bg" aria-hidden="true"><canvas class="smoke" data-smoke="tmango" aria-hidden="true"></canvas><span class="tcard__word">MANGO</span></span>
             <span class="tcard__txt">
-              <span class="tcard__k">Signature vodka</span>
               <span class="tcard__name">Mango <em>Vodka</em></span>
               <span class="tcard__desc">Bright, refreshing and naturally fruit-forward.</span>
               <span class="tcard__meta">40% ABV · 750 ML</span>
@@ -513,6 +491,8 @@
   <script src="vendor/gsap.min.js"></script>
   <script src="vendor/ScrollTrigger.min.js"></script>
   <script src="vendor/lenis.min.js"></script>
+  <script src="js/smoke.js"></script>
   <script src="js/main.js"></script>
+  <script src="js/primitives.js"></script>
 </body>
 </html>

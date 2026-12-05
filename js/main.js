@@ -107,18 +107,19 @@
 
   function intro(delay) {
     if (reduce) { gsap.set(".nav", { opacity: 1 }); return; }
+    const smoke = window.kgSmoke || { lift: 1 };
     gsap.timeline({ delay })
-      .to(".hero__spot", { opacity: 1, duration: 2.4, ease: "power2.out" }, 0)
-      .to(".hero__glow", { opacity: 1, duration: 2.6, ease: "power2.out" }, 0.2)
+      // a film opening: smoke drifts up out of black, the backlight rises, then the bottle is lit
+      .to(".hero__smoke", { opacity: 1, duration: 2.4, ease: "power2.out" }, 0)
+      .fromTo(smoke, { lift: 0 }, { lift: 1, duration: 3.2, ease: "power2.inOut" }, 0.2)
       .fromTo(".hero__bottle-par",
-        { yPercent: 16, opacity: 0, filter: "blur(18px)" },
-        { yPercent: 0, opacity: 1, filter: "blur(0px)", duration: 2.2, ease: "expo.out", clearProps: "filter" }, 0.1)
-      .from(".hw__in", { yPercent: 110, opacity: 0, duration: 1.6, stagger: { each: 0.07, from: "center" }, ease: "expo.out" }, 0.35)
-      .fromTo(".nav", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 1, ease: "power3.out" }, 0.9)
-      .from(titleChars, { yPercent: 115, duration: 1.1, stagger: 0.016, ease: "expo.out" }, 1.0)
+        { opacity: 0, scale: 1.07, filter: "brightness(0) blur(6px)" },
+        { opacity: 1, scale: 1, filter: "brightness(1) blur(0px)", duration: 2.8, ease: "power2.inOut", clearProps: "filter" }, 0.5)
+      .fromTo(".nav", { opacity: 0, y: -20 }, { opacity: 1, y: 0, duration: 1.2, ease: "power3.out" }, 1.8)
+      .from(titleChars, { yPercent: 115, duration: 1.3, stagger: 0.014, ease: "expo.out" }, 1.9)
+      .fromTo(".hero__side", { opacity: 0 }, { opacity: 1, duration: 1.6, ease: "power2.out" }, 2.2)
       // explicit end values: the magnetic button's cached position must not become its resting place
-      .fromTo(".hero__cta > *", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 1, stagger: 0.12, ease: "power3.out" }, 1.2)
-      .from(".hero__list > *", { x: 40, opacity: 0, duration: 1.1, stagger: 0.1, ease: "power3.out" }, 1.3);
+      .fromTo(".hero__cta > *", { y: 24, opacity: 0 }, { y: 0, opacity: 1, duration: 1.1, stagger: 0.14, ease: "power3.out" }, 2.2);
   }
 
   /* ---------- Reduced motion: show final states and stop ---------- */
@@ -132,6 +133,7 @@
      ========================================================= */
   (function particles() {
     const canvas = $("#particles");
+    if (!canvas || !canvas.offsetParent) return;          // the letter-home hero has no particles
     const ctx = canvas.getContext("2d");
     const colors = ["#e91e63", "#ff2d7a", "#f6c24d", "#9fe0bd", "#3ad6e8"];
     let w, h, dpr, parts = [], running = true;
@@ -188,31 +190,19 @@
     });
   }
 
-  /* ---------- HERO — the wordmark: letters lift as the pointer passes over them ---------- */
-  const hws = $$(".hw");
-  if (fine) {
-    const lift = hws.map((el) => gsap.quickTo(el, "y", { duration: 0.7, ease: "power3.out" }));
-    const heroSec = $("#hero");
-    heroSec.addEventListener("mousemove", (e) => {
-      hws.forEach((el, i) => {
-        const r = el.getBoundingClientRect();
-        const d = (e.clientX - (r.left + r.width / 2)) / r.width;
-        lift[i](-Math.exp(-d * d * 0.8) * r.height * 0.08);
-      });
-    });
-    heroSec.addEventListener("mouseleave", () => lift.forEach((f) => f(0)));
-  }
-
   /* ---------- HERO — scroll scene (pinned) ---------- */
   const FLY = matchMedia("(min-width: 861px)").matches;      // the bottle flies between sections on larger screens
+  // the bottle stands at 60% of the width (in the middle on phones) and walks to the middle on scroll
+  const HERO_BX = () => 0.5;
+  const heroShift = () => (0.5 - HERO_BX()) * $("#hero").clientWidth;
   const heroTl = gsap.timeline({
-    scrollTrigger: { trigger: "#hero", start: "top top", end: "+=140%", scrub: 1, pin: true },
+    scrollTrigger: { trigger: "#hero", start: "top top", end: "+=140%", scrub: 1, pin: true, invalidateOnRefresh: true },
   })
-    .to(".hero__copy", { yPercent: -50, opacity: 0, ease: "none", duration: 0.35 }, 0)
+    .to(".hero__copy", { y: -60, opacity: 0, ease: "none", duration: 0.35 }, 0)
     .to(".hero__cta", { y: -30, opacity: 0, ease: "none", duration: 0.3 }, 0)
-    .to(".hero__list", { x: 60, opacity: 0, ease: "none", duration: 0.3 }, 0)
-    .to(hws, { x: (i) => (i - (hws.length - 1) / 2) * innerWidth * 0.09, opacity: 0, ease: "none", duration: 0.55 }, 0)
-    .to(".hero__bottle-scroll", { scale: 0.74, rotation: -6, yPercent: 3, ease: "none", duration: 1 }, 0)
+    .to(".hero__side", { opacity: 0, ease: "none", duration: 0.25 }, 0)
+    .to(".hero__smoke", { opacity: 0.4, scale: 1.12, ease: "none", duration: 1 }, 0)
+    .to(".hero__bottle-scroll", { x: heroShift, scale: 0.74, rotation: -6, yPercent: 3, ease: "none", duration: 1 }, 0)
     .to(".hero__reflection", { opacity: 0, ease: "none", duration: 0.6 }, 0)
     .to(".hero__glow", { scale: 1.5, ease: "none", duration: 1 }, 0)
     .fromTo(".hero__duo-left", { xPercent: -70, opacity: 0 }, { xPercent: 0, opacity: 1, ease: "power3.out", duration: 0.45 }, 0.3)
@@ -272,42 +262,16 @@
   /* =========================================================
      STORY — a film strip of memories (pinned, scenes dissolve)
      ========================================================= */
-  // snow for Canada, city lights for the years
-  const snow = $(".snow");
-  for (let i = 0; i < 70; i++) {
-    const f = document.createElement("i");
-    f.style.cssText = `--x:${Math.random() * 100}%;--s:${1.5 + Math.random() * 3.5}px;--o:${0.25 + Math.random() * 0.6};--d:${7 + Math.random() * 8}s;--dl:${-Math.random() * 15}s;--dx:${-40 + Math.random() * 80}px`;
-    snow.appendChild(f);
-  }
-  const bokeh = $(".bokeh");
-  const lights = ["rgba(246,194,77,.9)", "rgba(255,45,122,.8)", "rgba(58,214,232,.7)", "rgba(170,110,255,.8)"];
-  for (let i = 0; i < 26; i++) {
-    const b = document.createElement("i");
-    b.style.cssText = `--x:${40 + Math.random() * 58}%;--y:${8 + Math.random() * 70}%;--s:${20 + Math.random() * 90}px;--o:${0.25 + Math.random() * 0.5};--c:${lights[i % 4]};--dl:${-Math.random() * 7}s;--dx:${-20 + Math.random() * 40}px`;
-    bokeh.appendChild(b);
-  }
-
-  // a city skyline for "the years": buildings sketch in, then windows light up
-  const city = $(".art-city");
-  const NS = "http://www.w3.org/2000/svg";
-  const blocks = [[0,70,130],[78,56,200],[142,40,150],[190,74,262],[272,50,180],[330,88,300],[426,46,210],[480,66,150],[554,36,236],[598,42,120]];
-  blocks.forEach(([x, w, h], bi) => {
-    const top = 320 - h;
-    const path = document.createElementNS(NS, "path");
-    const spire = bi === 5 ? ` M${x + w / 2} ${top} V${top - 34}` : bi === 3 ? ` M${x + 14} ${top} V${top - 18}` : "";
-    path.setAttribute("d", `M${x} 320 V${top} H${x + w} V320${spire}`);
-    path.setAttribute("class", "draw"); path.setAttribute("pathLength", "1");
-    city.appendChild(path);
-    for (let wy = top + 14; wy < 306; wy += 18) {
-      for (let wx = x + 9; wx < x + w - 12; wx += 15) {
-        if (Math.random() < 0.42) continue;
-        const r = document.createElementNS(NS, "rect");
-        r.setAttribute("x", wx); r.setAttribute("y", wy); r.setAttribute("width", 6); r.setAttribute("height", 8);
-        r.setAttribute("class", "win"); r.setAttribute("opacity", (0.35 + Math.random() * 0.6).toFixed(2));
-        city.appendChild(r);
-      }
-    }
-  });
+  // the films: only the chapter on screen plays, and nothing plays once the story is off screen
+  const films = $$(".scene__film");
+  let filmOn = -1, storyVisible = false;
+  const setFilm = (i) => {
+    if (!storyVisible) i = -1;
+    if (i === filmOn) return;
+    filmOn = i;
+    films.forEach((v, k) => { if (k === i) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); });
+  };
+  new IntersectionObserver((es) => { storyVisible = es[0].isIntersecting; setFilm(storyVisible ? Math.max(0, filmOn) : -1); }).observe($(".mem"));
 
   const scenes = $$(".scene");
   const stripItems = $$(".mem__strip li"), stripFill = $(".mem__fill");
@@ -320,6 +284,7 @@
       stripItems.forEach((li, i) => { li.classList.toggle("is-on", i === idx); li.classList.toggle("is-done", i < idx); });
       const fill = gsap.utils.clamp(0, 1, (storyTl.time() - START - 0.25) / (STEP * (scenes.length - 1)));
       stripFill.style.transform = `scaleX(${fill})`;
+      setFilm(idx);
     },
   });
 
@@ -331,16 +296,32 @@
   scenes.forEach((s, i) => {
     const t = START + i * STEP;
     storyTl
-      .fromTo(s, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.5, ease: "none" }, t)
-      .fromTo(s.querySelector(".scene__art"), { scale: i < scenes.length - 1 ? 1.1 : 1 }, { scale: 1, duration: STEP + 0.5, ease: "none" }, t)
+      // each chapter is wiped up over the last, and its film drifts slowly towards us
+      .fromTo(s, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.2, ease: "none" }, t)
+      .fromTo(s.querySelector(".scene__art"), { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.65, ease: "power2.inOut" }, t)
+      .fromTo(s.querySelector(".scene__film"), { scale: 1.18, yPercent: 4, xPercent: s.classList.contains("scene--home") ? 9 : 0 },
+        { scale: 1.03, yPercent: -2, xPercent: s.classList.contains("scene--home") ? 9 : 0, duration: STEP + 0.7, ease: "none" }, t)
       .from(s.querySelectorAll(".scene__text > *"), { y: 46, opacity: 0, stagger: 0.08, duration: 0.45, ease: "power2.out" }, t + 0.15);
+    // the window home: its frame is drawn, the view inside rises into it, every layer drifts at its own depth
+    const arch = s.querySelector(".arch"), num = s.querySelector(".scene__num");
+    if (arch) {
+      storyTl
+        .fromTo(arch.querySelector(".arch__in"), { clipPath: "inset(100% 0% 0% 0%)" }, { clipPath: "inset(0% 0% 0% 0%)", duration: 0.75, ease: "power2.inOut" }, t + 0.1)
+        .fromTo(arch.querySelectorAll("[data-depth]"), { y: (k, el) => +el.dataset.depth * 2.5 }, { y: (k, el) => -el.dataset.depth * 2, duration: STEP + 0.5, ease: "none" }, t);
+      const sun = arch.querySelector(".arch__sun");
+      if (sun) storyTl.fromTo(sun, { yPercent: 34, scale: 0.9 }, { yPercent: -6, scale: 1, duration: STEP + 0.5, ease: "none" }, t);
+    }
+    if (num) storyTl
+      .fromTo(num, { opacity: 0 }, { opacity: 1, duration: 0.6, ease: "none" }, t)
+      .fromTo(num, { yPercent: 16 }, { yPercent: -10, duration: STEP + 0.5, ease: "none" }, t);
     const lines = s.querySelectorAll(".draw"), wins = s.querySelectorAll(".win");
     if (lines.length) storyTl.to(lines, { strokeDashoffset: 0, duration: 0.6, stagger: 0.03, ease: "none" }, t);
     if (wins.length) storyTl.from(wins, { opacity: 0, duration: 0.05, stagger: { each: 0.004, from: "random" }, ease: "none" }, t + 0.45);
     if (i < scenes.length - 1) {
       storyTl
         .to(s.querySelector(".scene__text"), { y: -30, opacity: 0, duration: 0.35, ease: "none" }, t + STEP - 0.15)
-        .to(s, { autoAlpha: 0, duration: 0.5, ease: "none" }, t + STEP);
+        .to(s.querySelector(".scene__film"), { opacity: 0.3, duration: 0.6, ease: "none" }, t + STEP)
+        .to(s, { autoAlpha: 0, duration: 0.05, ease: "none" }, t + STEP + 0.62);
     }
   });
   // the bottle drops into the empty spot on the shelf
@@ -348,6 +329,12 @@
   storyTl
     .fromTo(".shelf__bottle", { yPercent: -22, opacity: 0 }, { yPercent: 0, opacity: 1, duration: 0.55, ease: "power2.out" }, homeT + 0.2)
     .to({}, { duration: 1 });
+
+  // the windows lean very slightly with the pointer
+  if (matchMedia("(hover: hover) and (pointer: fine)").matches) {
+    const deps = $$(".arch [data-depth]").map((el) => ({ d: +el.dataset.depth, x: gsap.quickTo(el, "x", { duration: 1.4, ease: "power3.out" }) }));
+    addEventListener("pointermove", (e) => { const nx = e.clientX / innerWidth - 0.5; deps.forEach((o) => o.x(-nx * o.d * 1.4)); }, { passive: true });
+  }
 
   /* =========================================================
      HOW IT'S MADE — one cloud of particles becomes
@@ -362,7 +349,7 @@
   const mLabels = $$(".mrail__labels li");
   const mRail = $(".mrail__line i");
   const isMobile = () => innerWidth <= 860;
-  const N = isMobile() ? 1000 : 1700;
+  const N = isMobile() ? 1100 : 2400;
 
   // ---- shapes, drawn off-screen and sampled into points (u, v, r, g, b) ----
   const loadImg = (src) => new Promise((res) => { const i = new Image(); i.onload = () => res(i); i.onerror = () => res(null); i.src = src; });
@@ -501,11 +488,15 @@
   }
   let shapes = null, cw = 0, ch = 0, dpr = 1, madeBottleBox = null;
   const mCalls = $$(".mcall");
+  const bloom = document.createElement("canvas"), bCtx = bloom.getContext("2d");
+  const mWord = $(".mword"), mWords = $$(".mword span"), mPulse = $(".mpulse");
+  mWords.forEach((w) => { w.innerHTML = w.textContent.split("").map((ch, i) => `<i style="--i:${i}">${ch}</i>`).join(""); });
+  let mLast = 0;
 
   function shapeBox(aspect) {
     let cx, cy, h, maxW;
     if (isMobile()) { cx = cw * 0.5; cy = ch * 0.33; h = ch * 0.4; maxW = cw * 0.88; }
-    else { cx = cw * 0.6; cy = ch * 0.54; h = ch * 0.66; maxW = cw * 0.42; }
+    else { cx = cw * 0.5; cy = ch * 0.52; h = ch * 0.62; maxW = cw * 0.38; }
     let w = h * aspect;
     if (w > maxW) { w = maxW; h = w / aspect; }
     return { x: cx - w / 2, y: cy - h / 2, w, h };
@@ -515,6 +506,7 @@
     dpr = Math.min(devicePixelRatio || 1, 2);
     cw = mCanvas.clientWidth; ch = mCanvas.clientHeight;
     mCanvas.width = cw * dpr; mCanvas.height = ch * dpr;
+    bloom.width = Math.ceil(cw / 4); bloom.height = Math.ceil(ch / 4);
     for (let i = 0; i < N; i++) { PX[0][i] = Math.random() * cw; PY[0][i] = Math.random() * ch; }
     if (!shapes) return;
     shapes.forEach((s, k) => {
@@ -525,6 +517,7 @@
         if (r + g + bl < 120) { r = 128; g = 112; bl = 146; }       // lift the black glass so its outline reads
         PR[k + 1][i] = r; PG[k + 1][i] = g; PB[k + 1][i] = bl;
       });
+      if (k === 0) Object.assign(mPulse.style, { left: b.x + b.w / 2 + "px", top: b.y + b.h / 2 + "px" });
       if (k === 3) {                                                 // the real bottle sits exactly where its particles are
         Object.assign(mFinal.style, { left: b.x + "px", top: b.y + "px", height: b.h + "px", right: "auto", transform: "none" });
         madeBottleBox = b;
@@ -545,6 +538,7 @@
 
   // ---- scroll drives the morph ----
   const mp = { e: 0, p: 0, fin: 0, h: FLY ? 0 : 1 };
+  window.kgMade = mp;                                               // the smoke behind takes its colour from the step
   const madeTl = gsap.timeline({
     scrollTrigger: { trigger: "#made", start: "top top", end: () => "+=" + innerHeight * (FLY ? 5 : 4.2), pin: true, scrub: 1, invalidateOnRefresh: true },
     onUpdate: () => {
@@ -554,6 +548,12 @@
       mRail.style.transform = `scaleX(${mp.p / 3})`;
       const settled = Math.abs(mp.p - idx) < 0.22;                 // only label a shape once it has formed
       mCalls.forEach((c) => c.classList.toggle("is-on", settled && +c.dataset.stage === idx));
+      mWord.classList.toggle("is-live", mp.e > 0.6);
+      mWords.forEach((w, i) => w.classList.toggle("is-on", i === idx));
+      if (idx !== mLast) {                                           // a ring of light marks each new step
+        mLast = idx;
+        gsap.fromTo(mPulse, { scale: 0.55, opacity: 0.55 }, { scale: 1.5, opacity: 0, duration: 1.6, ease: "power2.out", overwrite: true });
+      }
     },
   });
   if (FLY) madeTl
@@ -579,7 +579,36 @@
   const easeIO = (t) => (t < 0.5 ? 4 * t * t * t : 1 - Math.pow(-2 * t + 2, 3) / 2);
   let madeOn = false;
 
+  // ---- the films: each step's film wipes in over the last, slowly pushing in; a flare crosses on every change ----
+  const mFilms = $$(".mfilm__v"), mLeak = $(".mfilm__leak");
+  const smooth = (t) => t * t * (3 - 2 * t);
+  let mFilmOn = -1, madeVisible = false;
+  new IntersectionObserver((es) => { madeVisible = es[0].isIntersecting; }).observe(madeEl);
+  function drawFilms() {
+    if (!mFilms.length) return;
+    const p = mp.p;
+    const rs = mFilms.map((v, k) => (k === 0 ? 1 : smooth(gsap.utils.clamp(0, 1, p - (k - 1)))));
+    mFilms.forEach((v, k) => {
+      const r = rs[k], covered = rs.slice(k + 1).some((x) => x > 0.999);   // a film fully covered by the next is put away
+      v.style.setProperty("--r", r.toFixed(4));
+      v.style.visibility = r > 0.001 && !covered ? "visible" : "hidden";
+      const push = gsap.utils.clamp(0, 1, (p - (k - 1)) / 2);
+      v.style.transform = `${k === 3 ? "translateX(-17%) " : ""}scale(${(1.16 - 0.12 * push).toFixed(4)})`;   // the ink column stands behind the bottle
+    });
+    mFilms[0].style.opacity = mp.h;                            // the flown-in bottle gives way to the first film
+    const f = p % 1, between = p > 0 && p < 3 ? Math.sin(Math.PI * f) : 0;
+    mLeak.style.opacity = (between * 0.75).toFixed(3);
+    mLeak.style.transform = `translateX(${(-30 + f * 90).toFixed(2)}vw)`;
+    const want = madeVisible ? gsap.utils.clamp(0, 3, Math.round(p)) : -1;
+    if (want !== mFilmOn) {
+      mFilmOn = want;
+      mFilms.forEach((v, k) => { if (k === want) { const pr = v.play(); if (pr) pr.catch(() => {}); } else v.pause(); });
+    }
+  }
+  gsap.ticker.add(drawFilms);
+
   function drawMade(time) {
+    if (mFilms.length) return;                                  // the films replaced the particle cloud
     if (!madeOn || !shapes) return;
     const Q = mp.p > 0 ? mp.p + 1 : mp.e;                 // 0..4 across the five states
     const k = Math.min(3, Math.floor(Q)), t = Q - k;
@@ -600,6 +629,15 @@
       const r = PR[k][i] + (PR[k + 1][i] - PR[k][i]) * lt, g = PG[k][i] + (PG[k + 1][i] - PG[k][i]) * lt, b = PB[k][i] + (PB[k + 1][i] - PB[k][i]) * lt;
       mCtx.fillStyle = `rgb(${r | 0},${g | 0},${b | 0})`;
       mCtx.fillRect(x, y, size[i], size[i]);
+    }
+    // bloom: a quarter-size blurred copy, added back as light
+    if (bloom.width > 2) {
+      bCtx.clearRect(0, 0, bloom.width, bloom.height);
+      bCtx.filter = "blur(3px)"; bCtx.drawImage(mCanvas, 0, 0, bloom.width, bloom.height); bCtx.filter = "none";
+      mCtx.setTransform(1, 0, 0, 1, 0, 0);
+      mCtx.globalCompositeOperation = "lighter"; mCtx.globalAlpha = 0.85;
+      mCtx.drawImage(bloom, 0, 0, mCanvas.width, mCanvas.height);
+      mCtx.globalCompositeOperation = "source-over"; mCtx.globalAlpha = 1;
     }
     const ga = glowCols[k], gb = glowCols[k + 1];
     mGlow.style.setProperty("--glow", `rgba(${(ga[0] + (gb[0] - ga[0]) * t) | 0},${(ga[1] + (gb[1] - ga[1]) * t) | 0},${(ga[2] + (gb[2] - ga[2]) * t) | 0},${(ga[3] + (gb[3] - ga[3]) * t).toFixed(3)})`);
@@ -635,8 +673,8 @@
 
     // the hero bottle exactly as it is on screen right now (follows the hero scroll scene)
     function heroLive() {
-      const H = innerHeight, h = H * 0.78, p = gsap.utils.clamp(0, 1, heroTl.time());
-      return { cx: innerWidth / 2, cy: heroEl.getBoundingClientRect().top + H * 0.52 + h * 0.03 * p, h: h * (1 - 0.26 * p), r: -6 * p, o: 1 };
+      const H = innerHeight, h = H * 0.78, p = gsap.utils.clamp(0, 1, heroTl.time()), hr = heroEl.getBoundingClientRect(), bx = HERO_BX();
+      return { cx: hr.left + hr.width * (bx + (0.5 - bx) * p), cy: hr.top + H * 0.52 + h * 0.03 * p, h: h * (1 - 0.26 * p), r: -6 * p, o: 1 };
     }
     let K = null;                                     // keyframes, rebuilt on every refresh
     function buildFlight() {
