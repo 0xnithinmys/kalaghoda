@@ -111,6 +111,7 @@
     gsap.timeline({ delay })
       // a film opening: smoke drifts up out of black, the backlight rises, then the bottle is lit
       .to(".hero__smoke", { opacity: 1, duration: 2.4, ease: "power2.out" }, 0)
+      .fromTo(".hero__film video", { opacity: 0 }, { opacity: 1, duration: 2.6, ease: "power2.inOut" }, 0.4)
       .fromTo(smoke, { lift: 0 }, { lift: 1, duration: 3.2, ease: "power2.inOut" }, 0.2)
       .fromTo(".hero__bottle-par",
         { opacity: 0, scale: 1.07, filter: "brightness(0) blur(6px)" },
@@ -194,6 +195,17 @@
   const FLY = matchMedia("(min-width: 861px)").matches;      // the bottle flies between sections on larger screens
   // the bottle stands at 60% of the width (in the middle on phones) and walks to the middle on scroll
   const HERO_BX = () => 0.5;
+  // panel films play only while their panel is on screen
+  $$(".panel__film").forEach((v) => {
+    if (reduce) return;
+    new IntersectionObserver(([en]) => { if (en.isIntersecting) { const p = v.play(); if (p) p.catch(() => {}); } else v.pause(); }).observe(v.closest(".panel"));
+  });
+  // play the hero film only while the hero is on screen
+  const heroFilm = $(".hero__film video");
+  if (heroFilm) {
+    if (reduce) heroFilm.pause();
+    else new IntersectionObserver(([en]) => { if (en.isIntersecting) { const p = heroFilm.play(); if (p) p.catch(() => {}); } else heroFilm.pause(); }).observe($("#hero"));
+  }
   const heroShift = () => (0.5 - HERO_BX()) * $("#hero").clientWidth;
   const heroTl = gsap.timeline({
     scrollTrigger: { trigger: "#hero", start: "top top", end: "+=140%", scrub: 1, pin: true, invalidateOnRefresh: true },
@@ -202,6 +214,9 @@
     .to(".hero__cta", { y: -30, opacity: 0, ease: "none", duration: 0.3 }, 0)
     .to(".hero__side", { opacity: 0, ease: "none", duration: 0.25 }, 0)
     .to(".hero__smoke", { opacity: 0.4, scale: 1.12, ease: "none", duration: 1 }, 0)
+    // the film hands over to the page bottle, on the same spot, as soon as the scroll begins
+    .fromTo(".hero__film", { opacity: 1 }, { opacity: 0, ease: "none", duration: 0.14 }, 0)
+    .fromTo(".hero__bottle", { opacity: 0 }, { opacity: 1, ease: "none", duration: 0.1 }, 0)
     .to(".hero__bottle-scroll", { x: heroShift, scale: 0.74, rotation: -6, yPercent: 3, ease: "none", duration: 1 }, 0)
     .to(".hero__reflection", { opacity: 0, ease: "none", duration: 0.6 }, 0)
     .to(".hero__glow", { scale: 1.5, ease: "none", duration: 1 }, 0)
@@ -235,10 +250,16 @@
     });
 
     $$(".panel--jamun, .panel--mango").forEach((p) => {
+      // a panel with a film lands its bottle early, so the film plays while the panel is in full view
+      const film = $(".panel__film", p);
       gsap.fromTo($(".panel__bottle img", p),
         { rotation: 22, yPercent: 30, scale: 0.75 },
         { rotation: 0, yPercent: 0, scale: 1, ease: "none",
-          scrollTrigger: { trigger: p, containerAnimation: hz, start: "left right", end: "left 15%", scrub: true } });
+          scrollTrigger: { trigger: p, containerAnimation: hz, start: "left right", end: film ? "left 50%" : "left 15%", scrub: true } });
+      // once the bottle has settled, it hands over to the film on the same spot
+      if (film) gsap.timeline({ scrollTrigger: { trigger: p, containerAnimation: hz, start: "left 50%", end: "left 34%", scrub: true } })
+        .fromTo(film, { opacity: 0 }, { opacity: 1, ease: "none" }, 0)
+        .fromTo($(".panel__bottle img", p), { opacity: 1 }, { opacity: 0, ease: "none" }, 0);
       gsap.fromTo($(".panel__word", p), { xPercent: -10 }, { xPercent: -60, ease: "none",
         scrollTrigger: { trigger: p, containerAnimation: hz, start: "left right", end: "right left", scrub: true } });
       gsap.fromTo($(".panel__botanical", p), { rotation: -20, yPercent: 20 }, { rotation: 10, yPercent: -20, ease: "none",
