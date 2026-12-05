@@ -283,7 +283,7 @@
       const idx = gsap.utils.clamp(0, scenes.length - 1, Math.floor((storyTl.time() - START - 0.25) / STEP));
       stripItems.forEach((li, i) => { li.classList.toggle("is-on", i === idx); li.classList.toggle("is-done", i < idx); });
       const fill = gsap.utils.clamp(0, 1, (storyTl.time() - START - 0.25) / (STEP * (scenes.length - 1)));
-      stripFill.style.transform = `scaleX(${fill})`;
+      if (stripFill) stripFill.style.transform = `scaleX(${fill})`;
       setFilm(idx);
     },
   });
@@ -291,7 +291,7 @@
   storyTl
     .to(storyWords, { opacity: 1, stagger: 0.1, duration: 0.3, ease: "none" }, 0)
     .to(".mem__intro", { opacity: 0, y: -40, duration: 0.4, ease: "none" }, START - 0.3)
-    .to(".mem__strip", { opacity: 1, duration: 0.3, ease: "none" }, START);
+    ;
 
   scenes.forEach((s, i) => {
     const t = START + i * STEP;
